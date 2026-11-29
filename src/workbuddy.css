@@ -1,0 +1,34 @@
+/* Styles the cat needs: the stage box, the floating "Z"s, and key-label chips. */
+.wb-cat {
+  --wb-ink: #17171b;
+  --wb-key: #fffdf4;
+  --wb-font: ui-rounded, "SF Pro Rounded", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI Symbol", system-ui, sans-serif;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 400 / 340;
+  touch-action: none;
+  cursor: grab;
+}
+.wb-cat canvas { display: block; width: 100%; height: 100%; }
+
+/* key-name chips that pop up above pressed keys */
+.wb-cat .chip {
+  position: absolute; transform: translate(-50%, -100%);
+  padding: 0 6px; border-radius: 6px;
+  background: var(--wb-key); border: 1.5px solid var(--wb-ink); color: var(--wb-ink);
+  font: 700 13px var(--wb-font);
+  pointer-events: none;
+}
+
+/* snoring Zs */
+.wb-cat .zzz { position: absolute; pointer-events: none; display: none; font-family: var(--wb-font); font-weight: 700; color: var(--wb-ink); }
+.wb-cat .zzz span { position: absolute; left: 0; top: 0; opacity: 0; font-size: 1em; line-height: 1; transform-origin: 0 100%; animation: wb-zfloat 3.3s linear infinite; }
+.wb-cat .zzz span:nth-child(2) { animation-delay: 1.1s; }
+.wb-cat .zzz span:nth-child(3) { animation-delay: 2.2s; }
+@keyframes wb-zfloat {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.28); }
+  12%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(1.4em, -2.6em) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .wb-cat .zzz span { animation: none; opacity: 1; } }

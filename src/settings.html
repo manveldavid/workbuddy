@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy — Settings</title>
+<link rel="stylesheet" href="workbuddy.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<main class="app">
+
+  <section class="stage-area">
+    <div id="stage" aria-label="Live cat preview"></div>
+    <p class="hint" id="hint">Type, move the mouse, or press &amp; hold its head to pat · closing this window keeps the overlay running in the system tray</p>
+    <p class="state" id="state" aria-live="off"></p>
+    <div class="quick">
+      <button class="btn big primary" id="btnToggleOverlay" type="button">📌 Hide Overlay</button>
+      <button class="btn big" id="btnDragMode" type="button">✥ Drag Mode</button>
+      <button class="btn big" id="btnSleep" type="button">💤 Sleep</button>
+      <button class="btn big" id="btnStare" type="button">👀 Stare</button>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Customise the cat">
+    <details open data-keep>
+      <summary>Overlay (Always On Top)</summary>
+      <div class="row"><label for="ov-enabled">Enable Always-On-Top overlay</label><input type="checkbox" id="ov-enabled" checked></div>
+      <div class="row"><label for="ov-interactive">Drag / Interact mode</label><input type="checkbox" id="ov-interactive"></div>
+      <p class="sub-hint">When Drag mode is off, the overlay is 100% click-through so buttons behind it stay clickable.</p>
+
+      <div class="row"><label for="ov-monitor">Monitor</label><select id="ov-monitor"></select></div>
+
+      <div class="anchor-block">
+        <span class="field-label">Screen position</span>
+        <div class="anchor-grid" id="anchorGrid" role="group" aria-label="Screen anchor position">
+          <button class="anchor-btn" type="button" data-anchor="top-left">↖ Top Left</button>
+          <button class="anchor-btn" type="button" data-anchor="top-center">↑ Top Center</button>
+          <button class="anchor-btn" type="button" data-anchor="top-right">↗ Top Right</button>
+          <button class="anchor-btn" type="button" data-anchor="bottom-left">↙ Bottom Left</button>
+          <button class="anchor-btn" type="button" data-anchor="bottom-center">↓ Bottom Center</button>
+          <button class="anchor-btn" type="button" data-anchor="bottom-right">↘ Bottom Right</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Offset (px)</label>
+        <span class="pair">
+          <label class="mini-lbl" for="ov-ox">X</label><input type="number" id="ov-ox" step="4" value="16">
+          <label class="mini-lbl" for="ov-oy">Y</label><input type="number" id="ov-oy" step="4" value="16">
+        </span>
+      </div>
+      <div class="row"><label for="ov-taskbar">Allow placing over taskbar</label><input type="checkbox" id="ov-taskbar"></div>
+
+      <div class="row">
+        <label for="ov-scale">Scale <b id="ov-scaleVal">100%</b> <span class="dim" id="ov-sizeVal">(320×272)</span></label>
+        <input type="range" id="ov-scale" min="40" max="200" step="5" value="100">
+      </div>
+      <div class="btns tight">
+        <button class="btn small" type="button" data-scale="60">S (60%)</button>
+        <button class="btn small" type="button" data-scale="100">M (100%)</button>
+        <button class="btn small" type="button" data-scale="140">L (140%)</button>
+        <button class="btn small" type="button" data-scale="180">XL (180%)</button>
+      </div>
+
+      <div class="row">
+        <label for="ov-opacity">Opacity <b id="ov-opacityVal">100%</b></label>
+        <input type="range" id="ov-opacity" min="30" max="100" step="5" value="100">
+      </div>
+      <div class="row"><label for="ov-hoverFade">Fade on hover (see behind cat)</label><input type="checkbox" id="ov-hoverFade" checked></div>
+      <div class="row"><label for="ov-startup">Start with Windows</label><input type="checkbox" id="ov-startup"></div>
+    </details>
+
+    <details open data-keep>
+      <summary>Coat</summary>
+      <div class="coats" id="coats"></div>
+    </details>
+
+    <details id="customSection">
+      <summary>Custom coat</summary>
+      <p class="custom-meta" id="c-meta"></p>
+      <div class="row"><label for="c-name">Coat name</label><input type="text" id="c-name" maxlength="32" autocomplete="off"></div>
+      <div class="row"><label for="c-fur">Fur</label><input type="color" id="c-fur" value="#151515"></div>
+      <div class="row" data-patterns="bicolor tabbyWhite"><label for="c-white">White / patch</label><input type="color" id="c-white" value="#f8f6ef"></div>
+      <div class="row" data-patterns="tabby tabbyWhite"><label for="c-stripe">Tabby stripe</label><input type="color" id="c-stripe" value="#4d3d2b"></div>
+      <div class="row" data-patterns="calico"><label for="c-spotA">Calico spot A</label><input type="color" id="c-spotA" value="#e9973f"></div>
+      <div class="row" data-patterns="calico"><label for="c-spotB">Calico spot B</label><input type="color" id="c-spotB" value="#1d1c1a"></div>
+      <div class="row"><label for="c-ear">Ears</label><input type="color" id="c-ear" value="#151515"></div>
+      <div class="row"><label for="c-tail">Tail</label><input type="color" id="c-tail" value="#151515"></div>
+      <div class="row"><label for="c-inner">Inner ear</label><input type="color" id="c-inner" value="#151515"></div>
+      <div class="row"><label for="c-eyeLeft">Left eye</label><input type="color" id="c-eyeLeft" value="#e2b93b"></div>
+      <div class="row"><label for="c-eyeRight">Right eye</label><input type="color" id="c-eyeRight" value="#e2b93b"></div>
+      <div class="btns">
+        <button class="btn primary" id="saveCustom" type="button">Save as new coat</button>
+        <button class="btn" id="saveCopy" type="button" hidden>Save as copy</button>
+        <button class="btn" id="cancelEdit" type="button" hidden>Cancel</button>
+      </div>
+    </details>
+
+    <details>
+      <summary>Colours</summary>
+      <div class="row"><label for="eyeColor">Eyes (any coat)</label><span class="pair"><input type="color" id="eyeColor" value="#e2b93b"><button class="btn small" data-reset="eyeColor" type="button">reset</button></span></div>
+      <div class="row"><label for="keyColor">Keyboard keys</label><span class="pair"><input type="color" id="keyColor" value="#ffffff"><button class="btn small" data-reset="keyColor" type="button">reset</button></span></div>
+      <div class="row"><label for="boardColor">Keyboard base</label><span class="pair"><input type="color" id="boardColor" value="#22231f"><button class="btn small" data-reset="boardColor" type="button">reset</button></span></div>
+      <div class="row"><label for="mouseColor">Mouse accent</label><span class="pair"><input type="color" id="mouseColor" value="#f2b25c"><button class="btn small" data-reset="mouseColor" type="button">reset</button></span></div>
+      <div class="row"><label for="mouseBodyColor">Mouse body</label><span class="pair"><input type="color" id="mouseBodyColor" value="#fbfbf3"><button class="btn small" data-reset="mouseBodyColor" type="button">reset</button></span></div>
+      <div class="row"><label for="bg">Preview background</label><input type="color" id="bg" value="#ffd978"></div>
+    </details>
+
+    <details>
+      <summary>Behaviour</summary>
+      <div class="row"><label for="showKeyboard">Show keyboard</label><input type="checkbox" id="showKeyboard" checked></div>
+      <div class="row"><label for="showMouse">Show mouse</label><input type="checkbox" id="showMouse" checked></div>
+      <div class="row"><label for="keyLabels">Key name chips</label><input type="checkbox" id="keyLabels" checked></div>
+      <div class="row"><label for="capLetters">Letters on keycaps</label><input type="checkbox" id="capLetters"></div>
+      <div class="row"><label for="outline">Light outline (dark backgrounds)</label><input type="checkbox" id="outline"></div>
+      <div class="row"><label for="holdKeys">Hold paw while key is held</label><input type="checkbox" id="holdKeys" checked></div>
+      <div class="row"><label for="leftMouse">Mouse on the left</label><input type="checkbox" id="leftMouse"></div>
+      <div class="row"><label for="followKeys">Paws follow keys</label><input type="checkbox" id="followKeys" checked></div>
+      <div class="row"><label for="privacy">Privacy mode (hide key names)</label><input type="checkbox" id="privacy"></div>
+      <div class="row"><label for="autoDemo">Auto-typing demo (preview)</label><input type="checkbox" id="autoDemo"></div>
+      <div class="row"><label for="sleepMinutes">Sleeps after <b id="sleepVal">5</b> min</label><input type="range" id="sleepMinutes" min="1" max="30" value="5"></div>
+    </details>
+
+    <details>
+      <summary>Settings (JSON)</summary>
+      <textarea id="out" spellcheck="false" aria-label="Current settings as JSON (paste JSON here to import)"></textarea>
+      <div class="btns">
+        <button class="btn" id="btnCopy" type="button">Copy</button>
+        <button class="btn" id="btnPaste" type="button">Paste</button>
+        <button class="btn primary" id="btnApply" type="button">Apply JSON</button>
+      </div>
+      <p class="json-status" id="jsonStatus" aria-live="polite"></p>
+    </details>
+
+  </aside>
+</main>
+
+<div class="ctx-menu" id="coatMenu" role="menu" hidden>
+  <button class="ctx-item" id="menuRename" role="menuitem" type="button">Rename</button>
+  <button class="ctx-item" id="menuEdit" role="menuitem" type="button">Edit custom coat</button>
+  <button class="ctx-item danger" id="menuDelete" role="menuitem" type="button">Delete</button>
+</div>
+
+<div class="modal-backdrop" id="renameDialog" hidden>
+  <form class="modal-card" id="renameForm">
+    <h3 class="modal-title">Rename custom coat</h3>
+    <input type="text" id="renameInput" maxlength="32" autocomplete="off" aria-label="Custom coat name">
+    <div class="btns">
+      <button class="btn primary" type="submit">Save</button>
+      <button class="btn" id="renameCancel" type="button">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<script src="three.min.js"></script>
+<script src="workbuddycat.js"></script>
+<script src="workbuddy.js"></script>
+<script src="settings-adapter.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

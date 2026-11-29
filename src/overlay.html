@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title></title>
+<link rel="stylesheet" href="workbuddy.css">
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: transparent;
+  }
+  #overlay-root {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: opacity 140ms ease;
+    border-radius: 14px;
+    border: 2px solid transparent;
+  }
+  body.interactive #overlay-root {
+    border: 2px dashed rgba(23, 23, 27, 0.65);
+    background: rgba(255, 253, 244, 0.14);
+    cursor: grab;
+  }
+  body.interactive.dragging #overlay-root {
+    cursor: grabbing;
+  }
+  #stage {
+    width: 100%; height: 100%;
+    cursor: inherit;
+  }
+  .wb-cat {
+    width: 100%; height: 100%;
+    aspect-ratio: auto;
+    cursor: inherit;
+  }
+  #drag-bar {
+    position: absolute;
+    top: 6px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 253, 244, 0.94);
+    border: 1.5px solid #17171b;
+    box-shadow: 0 3px 0 rgba(23, 23, 27, 0.25);
+    font: 600 11px/1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    color: #17171b;
+    white-space: nowrap;
+  }
+  body.interactive #drag-bar {
+    display: flex;
+  }
+  #drag-handle {
+    cursor: grab;
+    padding: 2px 4px;
+  }
+  body.dragging #drag-handle {
+    cursor: grabbing;
+  }
+  .bar-btn {
+    font: 700 11px/1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    color: #17171b;
+    background: #ffd978;
+    border: 1.5px solid #17171b;
+    border-radius: 999px;
+    padding: 3px 8px;
+    cursor: pointer;
+  }
+  .bar-btn:hover { background: #ffe49c; }
+  .bar-btn.dark { background: #17171b; color: #fffdf4; }
+  .bar-btn.dark:hover { background: #2c2c34; }
+</style>
+</head>
+<body>
+  <div id="overlay-root">
+    <div id="drag-bar">
+      <span id="drag-handle" title="Drag to move the cat">✥ Drag</span>
+      <button class="bar-btn dark" id="btnLock" type="button" title="Lock click-through">Lock</button>
+      <button class="bar-btn" id="btnGear" type="button" title="Open Settings">⚙</button>
+    </div>
+    <div id="stage"></div>
+  </div>
+
+  <script src="three.min.js"></script>
+  <script src="workbuddycat.js"></script>
+  <script src="workbuddy.js"></script>
+  <script src="tauri-adapter.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>
