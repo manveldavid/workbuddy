@@ -6,7 +6,6 @@ mod hook_win32;
 mod vkmap;
 
 use std::fs;
-use std::path::PathBuf;
 use std::sync::Mutex;
 use std::thread;
 use std::time::{Duration, Instant};
@@ -411,10 +410,6 @@ fn main() {
                 Mutex::new(false),
                 Mutex::new(None),
             ));
-            let data_dir = config_path()
-                .parent()
-                .map(|dir| dir.join("webview-data"))
-                .unwrap_or_else(|| PathBuf::from("webview-data"));
             let main_window = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("overlay.html".into()))
                 .title("")
                 .inner_size(BASE_W, BASE_H)
@@ -429,7 +424,6 @@ fn main() {
                 .minimizable(false)
                 .maximizable(false)
                 .visible_on_all_workspaces(true)
-                .data_directory(data_dir.clone())
                 .build()?;
             main_window.set_ignore_cursor_events(true)?;
             WebviewWindowBuilder::new(
@@ -442,7 +436,6 @@ fn main() {
             .min_inner_size(740.0, 540.0)
             .visible(true)
             .resizable(true)
-            .data_directory(data_dir)
             .build()?;
             let handle = app.handle().clone();
             apply_bounds(&handle, &config);
