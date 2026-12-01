@@ -162,11 +162,17 @@ pub mod win32 {
             }
             let mut buf = [0u16; 4];
             let n = ToUnicodeEx(vk, scan, &state, &mut buf, 0, Some(hkl));
-            let ch = if n != 0 {
+            let mut ch = if n != 0 {
                 char::from_u32(buf[0] as u32).unwrap_or('\0')
             } else {
                 '\0'
             };
+            // ToUnicodeEx translates non-printable keys (Backspace, Esc, ...) into ASCII
+            // control codes; drop them so the UI keeps its text label ("backspace", "esc")
+            // instead of drawing an unrenderable glyph box.
+            if ch.is_control() {
+                ch = '\0';
+            }
             (ch, (hkl.0 as usize & 0xFFFF_FFFF) as u32)
         }
     }

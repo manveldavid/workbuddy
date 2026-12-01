@@ -79,7 +79,6 @@
     if (patch.cat) Object.assign(appConfig.cat, patch.cat);
     if (patch.ui) Object.assign(appConfig.ui, patch.ui);
     if (Array.isArray(patch.customCoats)) appConfig.customCoats = patch.customCoats;
-    if (typeof patch.startWithWindows === 'boolean') appConfig.startWithWindows = patch.startWithWindows;
     suppressConfigSync = true;
     desktop.updateConfig(patch).then((updated) => {
       appConfig = updated;
@@ -111,7 +110,6 @@
     $('ov-interactive').disabled = !ov.enabled;
     $('ov-taskbar').checked = !!ov.allowOverTaskbar;
     $('ov-hoverFade').checked = !!ov.hoverFade;
-    $('ov-startup').checked = !!cfg.startWithWindows;
     if (document.activeElement !== $('ov-ox')) $('ov-ox').value = ov.offsetX;
     if (document.activeElement !== $('ov-oy')) $('ov-oy').value = ov.offsetY;
     $('ov-scale').value = ov.scale;
@@ -213,10 +211,6 @@ $('ov-hoverFade').addEventListener('change', () => {
   pushConfig({
     overlay: {
       hoverFade: $('ov-hoverFade').checked } });
-});
-$('ov-startup').addEventListener('change', () => {
-  pushConfig({
-    startWithWindows: $('ov-startup').checked });
 });
 function swatchForSpec(spec) {
   const fur = spec.fur || '#a08a6c';

@@ -79,7 +79,7 @@ window["createCat"]=function(host,options={}){
   backWall.position.set(0,0,-2.3);
   scene.add(backWall);
   backWall.visible=false;
-  const keyRows=[[["Backquote",1,'`'],['Digit1',1,'1'],['Digit2',1,'2'],["Digit3",1,'3'],['Digit4',1,'4'],["Digit5",1,'5'],["Digit6",1,'6'],['Digit7',1,'7'],['Digit8',1,'8'],["Digit9",1,'9'],["Digit0",1,'0'],["Minus",1,'-'],["Equal",1,'='],["Backspace",2,'backspace']],[["Tab",1.5,'⇥'],['KeyQ',1,'Q'],["KeyW",1,'W'],["KeyE",1,'E'],["KeyR",1,'R'],["KeyT",1,'T'],["KeyY",1,'Y'],["KeyU",1,'U'],["KeyI",1,'I'],["KeyO",1,'O'],["KeyP",1,'P'],["BracketLeft",1,'['],["BracketRight",1,']'],["Backslash",1.5,'\x5c']],[["CapsLock",1.75,'⇪'],["KeyA",1,'A'],["KeyS",1,'S'],["KeyD",1,'D'],["KeyF",1,'F'],['KeyG',1,'G'],["KeyH",1,'H'],["KeyJ",1,'J'],["KeyK",1,'K'],["KeyL",1,'L'],["Semicolon",1,';'],['Quote',1,'\x27'],["Enter",2.25,'⏎']],[['ShiftLeft',2.25,'⇧'],['KeyZ',1,'Z'],["KeyX",1,'X'],["KeyC",1,'C'],["KeyV",1,'V'],["KeyB",1,'B'],["KeyN",1,'N'],["KeyM",1,'M'],["Comma",1,','],["Period",1,'.'],["Slash",1,'/'],['ShiftRight',2.75,'⇧']],/Windows/["test"](navigator["userAgent"])?[["ControlLeft",1.25,"ctrl"],["MetaLeft",1.25,"win"],['AltLeft',1.25,"alt"],["Space",7.5,"space"],["AltRight",1.25,"alt"],["MetaRight",1.25,"win"],["ControlRight",1.25,"ctrl"]]:[["ControlLeft",1.25,'⌃'],['AltLeft',1.25,'⌥'],["MetaLeft",1.25,'⌘'],['Space',7.5,"space"],["MetaRight",1.25,'⌘'],["AltRight",1.25,'⌥'],["ControlRight",1.25,'⌃']]];
+  const keyRows=[[["Backquote",1,'`'],['Digit1',1,'1'],['Digit2',1,'2'],["Digit3",1,'3'],['Digit4',1,'4'],["Digit5",1,'5'],["Digit6",1,'6'],['Digit7',1,'7'],['Digit8',1,'8'],["Digit9",1,'9'],["Digit0",1,'0'],["Minus",1,'-'],["Equal",1,'='],["Backspace",2,'backspace']],[["Tab",1.5,'⇥'],['KeyQ',1,'Q'],["KeyW",1,'W'],["KeyE",1,'E'],["KeyR",1,'R'],["KeyT",1,'T'],["KeyY",1,'Y'],["KeyU",1,'U'],["KeyI",1,'I'],["KeyO",1,'O'],["KeyP",1,'P'],["BracketLeft",1,'['],["BracketRight",1,']'],["Backslash",1.5,'\x5c']],[["CapsLock",1.75,'⇪'],["KeyA",1,'A'],["KeyS",1,'S'],["KeyD",1,'D'],["KeyF",1,'F'],['KeyG',1,'G'],["KeyH",1,'H'],["KeyJ",1,'J'],["KeyK",1,'K'],["KeyL",1,'L'],["Semicolon",1,';'],['Quote',1,'\x27'],["Enter",2.25,'⏎']],[['ShiftLeft',2.25,'⇧'],['KeyZ',1,'Z'],["KeyX",1,'X'],["KeyC",1,'C'],["KeyV",1,'V'],["KeyB",1,'B'],["KeyN",1,'N'],["KeyM",1,'M'],["Comma",1,','],["Period",1,'.'],["Slash",1,'/'],['ShiftRight',2.75,'⇧']],/Windows|Linux/["test"](navigator["userAgent"])?[["ControlLeft",1.25,"ctrl"],["MetaLeft",1.25,"win"],['AltLeft',1.25,"alt"],["Space",7.5,"space"],["AltRight",1.25,"alt"],["MetaRight",1.25,"win"],["ControlRight",1.25,"ctrl"]]:[["ControlLeft",1.25,'⌃'],['AltLeft',1.25,'⌥'],["MetaLeft",1.25,'⌘'],['Space',7.5,"space"],["MetaRight",1.25,'⌘'],["AltRight",1.25,'⌥'],["ControlRight",1.25,'⌃']]];
   const layout={
     'unit':0.18,'z0':0.92,'x0':0};
   const hoverHeight=0.2;
@@ -485,7 +485,7 @@ window["createCat"]=function(host,options={}){
     for(const key of["fur","patch","line",'eye','whisker',"stripe","inner"])partColours[key]["color"]["set"](coat[key]);
     partColours.body.color.set("#ffffff"),partColours.ear.color.set(coat.ear||coat.fur),partColours.eye2.color.set(coat.eye2||coat.eye),paintCoat(coat),partColours.lid.color.set(coat.lid||coat.fur),applyLegColours(coat),whiskerTips.forEach(whisker=>whisker.pivot.scale.setScalar(0.78));{
       const pale=!!coat["pale"]||coat["fur"]==='#f8f6ef',rimColour=pale?"#b5b1a2":"#f1eee2",rimAmount=pale?0.7:1;
-      outlineMaterial['uniforms']["rim"]["value"]['set'](rimColour),rimStrength=rimAmount;}
+      outlineMaterial['uniforms']["rim"]["value"]['set'](rimColour),rimStrength=rimAmount,zzzEl["style"]["setProperty"]("--wb-zzz-rim",rimColour),zzzEl["style"]["setProperty"]("--wb-zzz-rim-strength",rimAmount);}
     partColours.shut.color.set(coat.shut||coat.eye),partColours.shut2.color.set(coat.shut||coat.eye2||coat.eye),partColours.whiskerOut.color.set(coat.whiskerOut||coat.line),nose.visible=false,chestPatch.visible=false,glowColour.set(coat.eye),[...root.querySelectorAll("#coats button")].forEach((button,buttonIndex)=>button.setAttribute("aria-pressed",buttonIndex===index));}
   function applyWall(index){
     root.style.background=wallColours[index][1],floorColour.color.set(wallColours[index][2]),[...root.querySelectorAll('#walls button')].forEach((button,buttonIndex)=>button.setAttribute("aria-pressed",buttonIndex===index));}
@@ -545,7 +545,7 @@ window["createCat"]=function(host,options={}){
     settleTimer&&!destroyed&&!paused&&(clearTimeout(settleTimer),settleTimer=0,lastRenderAt=-1000000000,frameId=requestAnimationFrame(animate));};
   let sleepAfter=query["get"]('sleep')?+query['get']("sleep")*1000:(options['sleepMinutes']||5)*60000;
   const zzzEl=document["createElement"]("div");
-  zzzEl["className"]='zzz',zzzEl["innerHTML"]="<span>Z</span><span>Z</span><span>Z</span>",root["appendChild"](zzzEl);
+  zzzEl["className"]='zzz',zzzEl["innerHTML"]="<span>Z</span><span>Z</span><span>Z</span>",root["appendChild"](zzzEl),outlineOn&&zzzEl["classList"]["add"]("light-outline");
   const wake=now=>{
     wakeLoop(),state['sleepAt']&&(state["sleepAt"]=0,state['blinkUntil']=now+320,state["blinkAt"]=now+620,state["wokeAt"]=now,state["bounceAt"]=now+150),state["lastInput"]=now;};
   function landFoot(foot,now){
@@ -587,7 +587,8 @@ window["createCat"]=function(host,options={}){
       if(chip['code']===code&&!chip["gone"])chip["gone"]=now;});}
   const chars=new Map();
   let lastLayout=-1,layoutBadgeEl=null,layoutBadgeTimer=0;
-  const layoutLabel=lang=>lang===1049?'РУ':lang===1033?'EN':'0x'+lang.toString(16).toUpperCase();
+  const layoutNames={0x1:"AR",0x2:"BG",0x3:"CA",0x4:"ZH",0x5:"CS",0x6:"DA",0x7:"DE",0x8:"EL",0x9:"EN",0xA:"ES",0xB:"FI",0xC:"FR",0xD:"HE",0xE:"HU",0x10:"IT",0x11:"JA",0x12:"KO",0x13:"NL",0x14:"NO",0x15:"PL",0x16:"PT",0x18:"RO",0x19:"РУ",0x1A:"SR",0x1B:"SK",0x1C:"SQ",0x1D:"SV",0x1E:"TH",0x1F:"TR",0x20:"UR",0x21:"ID",0x22:"UA",0x23:"BY",0x24:"SL",0x25:"ET",0x26:"LV",0x27:"LT",0x28:"TJ",0x29:"FA",0x2A:"VI",0x2B:"HY",0x2C:"AZ",0x2F:"MK",0x36:"AF",0x37:"KA",0x39:"HI",0x3E:"MS",0x3F:"KZ",0x40:"KG",0x41:"SW",0x42:"TK",0x43:"UZ",0x44:"TT",0x45:"BN",0x46:"PA",0x47:"GU",0x48:"OR",0x49:"TA",0x4A:"TE",0x4B:"KN",0x4C:"ML",0x4E:"MR",0x50:"MN",0x53:"KM",0x54:"LO",0x55:"MY",0x59:"SD",0x5B:"SI",0x5E:"AM",0x61:"NE",0x63:"PS",0x64:"FIL",0x68:"HA",0x6A:"YO",0x6D:"BA",0x70:"IG",0x72:"OM",0x77:"SO",0x80:"UG",0x87:"RW",0x8C:"FA",0x92:"KU"};
+  const layoutLabel=lang=>layoutNames[lang&0x3ff]||'0x'+lang.toString(16).toUpperCase();
   const showLayoutBadge=lang=>{
     if(!layoutBadgeEl){
       layoutBadgeEl=document.createElement("div");
@@ -602,6 +603,7 @@ window["createCat"]=function(host,options={}){
     const chipEl=document["createElement"]("div");
     chipEl["className"]="chip";
     if(!keyLabelsOn)chipEl["style"]["display"]='none';
+    chipEl["style"]["opacity"]="0";// hidden until the frame loop positions it, else it flashes at the stage corner
     chipEl["textContent"]=chars.get(key.code)||key['label'],root["appendChild"](chipEl),state['chips']["push"]({
       'el':chipEl,'k':key,'code':key["code"],'born':performance["now"](),'gone':0});}
   let demoRunning=false;
@@ -778,7 +780,7 @@ window["createCat"]=function(host,options={}){
       if(!asleep&&!beingPetted&&!licking&&!stretching)state.lid=0;}
     now>state.blinkAt&&(state.blinkUntil=now+130,state.blinkAt=now+randomBetween(2600,5600));
     state.lidDir=1;
-    const eyesShut=asleep||now<state.blinkUntil||beingPetted||licking||stretching||yawn>0.25?1:0;
+    const eyesShut=asleep||spinning||now<state.blinkUntil||beingPetted||licking||stretching||yawn>0.25?1:0;
     state.lid+=(eyesShut-state.lid)*(1-Math.exp(-elapsed*(eyesShut>state.lid?34:16)));
     const eyeLookX=staring?0:followingPointer?gaze[0]:pointerRecently?-0.8*leanSide:recentKey?state.lastSide==='L'?-0.5:0.5:state.pointer?gaze[0]:0,eyeLookY=staring?0:followingPointer?gaze[1]:recentKey||pointerRecently?1:state.pointer?gaze[1]:0;
     state.gazeX+=(eyeLookX-state.gazeX)*approach(9),state.gazeY+=(eyeLookY-state.gazeY)*approach(9);}
@@ -907,7 +909,8 @@ window["createCat"]=function(host,options={}){
   const setChar=(code,ch,layoutId)=>{
     const key=keyByCode.get(code);
     if(key&&!spinning){
-      if(!String(ch).trim())return;
+      const text=String(ch),charCode=text.charCodeAt(0);
+      if(!text.trim()||charCode<32||charCode===127)return;
       if(ch.toUpperCase()!==ch)ch=ch.toUpperCase();
       chars.set(code,ch);
       state.chips.forEach(chip=>{
@@ -945,7 +948,7 @@ window["createCat"]=function(host,options={}){
     if('boardColor'in next)board.material.color.set(next.boardColor||"#22231f");
     if("mouseBodyColor"in next)mouseColour.set(next.mouseBodyColor||"#fbfbf3");
     if("sleepMinutes"in next&&!query.get("sleep"))sleepAfter=clamp(+next.sleepMinutes||5,1,120)*60000;
-    if("outline"in next)outlineOn=next.outline===true;
+    if("outline"in next)outlineOn=next.outline===true,zzzEl["classList"]["toggle"]("light-outline",outlineOn);
     if('holdKeys'in next)holdKeysOn=next.holdKeys!==false;
     "keyLabels"in next&&(keyLabelsOn=next.keyLabels!==false,state.chips.forEach(chip=>chip.el.style.display=keyLabelsOn?'':"none"));
     if('everywhere'in next){

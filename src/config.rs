@@ -81,8 +81,6 @@ pub struct Config {
     pub cat: CatConfig,
     pub ui: UiConfig,
     pub custom_coats: Vec<CustomCoat>,
-    pub start_with_windows: bool,
-    pub auto_check_updates: bool,
 }
 
 impl Default for Config {
@@ -126,8 +124,6 @@ impl Default for Config {
                 auto_demo: false,
             },
             custom_coats: Vec::new(),
-            start_with_windows: false,
-            auto_check_updates: true,
         }
     }
 }
@@ -235,12 +231,6 @@ pub fn merge_config(base: &Config, raw: &Value) -> Config {
     if let Some(arr) = top.get("customCoats").and_then(Value::as_array) {
         out.custom_coats = arr.iter().filter_map(custom_coat_of).collect();
     }
-    if let Some(v) = top.get("startWithWindows").and_then(Value::as_bool) {
-        out.start_with_windows = v;
-    }
-    if let Some(v) = top.get("autoCheckUpdates").and_then(Value::as_bool) {
-        out.auto_check_updates = v;
-    }
     out
 }
 
@@ -264,11 +254,6 @@ pub fn apply_update(current: &Config, patch: &Value) -> Config {
         }
         if let Some(arr) = top.get("customCoats").filter(|v| v.is_array()) {
             dst.insert("customCoats".to_owned(), arr.clone());
-        }
-        for key in ["startWithWindows", "autoCheckUpdates"] {
-            if let Some(b) = top.get(key).filter(|v| v.is_boolean()) {
-                dst.insert(key.to_owned(), b.clone());
-            }
         }
     }
     merge_config(&Config::default(), &merged)
@@ -443,9 +428,7 @@ mod tests {
       "name": "Mint",
       "spec": { "pattern": "calico", "fur": "#88ccaa", "white": "#ffffff", "spotA": "#ee7733" }
     }
-  ],
-  "startWithWindows": false,
-  "autoCheckUpdates": false
+  ]
 }"##;
 
     fn parse(s: &str) -> Value {
@@ -491,8 +474,6 @@ mod tests {
         assert_eq!(c.ui.bg, "#ffd978");
         assert!(!c.ui.auto_demo);
         assert_eq!(c.custom_coats, Vec::new());
-        assert!(!c.start_with_windows);
-        assert!(c.auto_check_updates);
         assert_eq!(merge_config(&c, &Value::Null), c);
         assert_eq!(merge_config(&c, &parse("{}")), c);
     }
@@ -558,7 +539,6 @@ mod tests {
         assert_eq!(c.cat.coat, "tuxedo");
         assert_eq!(c.cat.sleep_minutes, 5);
         assert_eq!(c.ui.bg, "#ffd978");
-        assert!(c.auto_check_updates);
     }
 
     #[test]
@@ -582,22 +562,6 @@ mod tests {
         assert_eq!(c.custom_coats[1].id, "d");
         assert_eq!(c.custom_coats[1].spec["pattern"], "solid");
         assert_eq!(c.custom_coats[1].spec["fur"], "#a08a6c");
-    }
-
-    #[test]
-    fn startup_flags_require_strict_bool() {
-        let c = merge_config(
-            &Config::default(),
-            &parse(r##"{"startWithWindows":"true","autoCheckUpdates":"false"}"##),
-        );
-        assert!(!c.start_with_windows);
-        assert!(c.auto_check_updates);
-        let c = merge_config(
-            &Config::default(),
-            &parse(r##"{"startWithWindows":true,"autoCheckUpdates":false}"##),
-        );
-        assert!(c.start_with_windows);
-        assert!(!c.auto_check_updates);
     }
 
     #[test]
@@ -639,7 +603,7 @@ mod tests {
         let current = merge_config(
             &Config::default(),
             &parse(
-                r##"{"overlay":{"scale":150,"offsetX":40},"cat":{"coat":"siamese","sleepMinutes":30},"startWithWindows":true}"##,
+                r##"{"overlay":{"scale":150,"offsetX":40},"cat":{"coat":"siamese","sleepMinutes":30}}"##,
             ),
         );
         let updated = apply_update(
@@ -652,7 +616,6 @@ mod tests {
         assert_eq!(updated.cat.coat, "siamese");
         assert_eq!(updated.cat.sleep_minutes, 30);
         assert_eq!(updated.ui.bg, "#ffffff");
-        assert!(updated.start_with_windows);
         let with_coats = apply_update(
             &updated,
             &parse(
@@ -684,8 +647,6 @@ mod tests {
         assert_eq!(c.custom_coats.len(), 1);
         assert!(c.custom_coats[0].spec.get("white").is_none());
         assert_eq!(c.custom_coats[0].spec["spotA"], "#ee7733");
-        assert!(!c.start_with_windows);
-        assert!(!c.auto_check_updates);
     }
 
     #[test]

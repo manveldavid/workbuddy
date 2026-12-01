@@ -2,7 +2,10 @@
 
 mod config;
 mod feed;
+#[cfg(windows)]
 mod hook_win32;
+#[cfg(target_os = "linux")]
+mod hook_x11;
 mod vkmap;
 
 use std::fs;
@@ -18,7 +21,10 @@ use tauri::{
 
 use crate::config::{Config, apply_update, config_path, load, merge_config, save};
 use crate::feed::{FeedAggregator, FeedMsg, InputEvent, InputSource, MouseEventKind};
+#[cfg(windows)]
 use crate::hook_win32::win32::Win32InputSource;
+#[cfg(target_os = "linux")]
+use crate::hook_x11::X11InputSource;
 
 const BASE_W: f64 = 320.0;
 const BASE_H: f64 = 272.0;
@@ -383,6 +389,16 @@ fn open_settings(app: tauri::AppHandle) {
 }
 
 fn main() {
+    #[cfg(target_os = "linux")]
+    {
+        // The overlay (click-through, skip-taskbar) and the global XRecord
+        // input capture both require the X11 backend; a bare Wayland session
+        // can provide neither. GDK picks X11 only when told explicitly.
+        if std::env::var_os("GDK_BACKEND").is_none() {
+            // SAFETY: runs before any GTK/tao initialization, single-threaded.
+            unsafe { std::env::set_var("GDK_BACKEND", "x11") };
+        }
+    }
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             get_state,
@@ -444,7 +460,10 @@ fn main() {
                 let mut feed = FeedAggregator::new();
                 let mut last_hover_check = Instant::now();
                 let mut last_move_emit = Instant::now();
+                #[cfg(windows)]
                 let mut source = Win32InputSource::default();
+                #[cfg(target_os = "linux")]
+                let mut source = X11InputSource::default();
                 let started = source
                     .start(Box::new(move |event| {
                         if matches!(event, InputEvent::Mouse(MouseEventKind::Move { .. })) {
@@ -511,7 +530,11 @@ fn main() {
                             }
                         }
                     }))
-                    .is_ok();
+                    .map(|()| true)
+                    .unwrap_or_else(|error| {
+                        eprintln!("workbuddy: input capture unavailable ({error})");
+                        false
+                    });
                 if !started {
                     return;
                 }

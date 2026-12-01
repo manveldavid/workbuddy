@@ -31,4 +31,14 @@
   70%  { opacity: 1; }
   100% { opacity: 0; transform: translate(1.4em, -2.6em) scale(1); }
 }
+/* light halo on the Zs when light outline is on, mirroring the WebGL rim (8 directions, same colours) */
+.wb-cat .zzz.light-outline span {
+  --r: calc(0.085em * var(--wb-zzz-rim-strength, 1));
+  --rim: var(--wb-zzz-rim, #f1eee2);
+  text-shadow:
+    var(--rim) var(--r) 0, var(--rim) calc(var(--r) * -1) 0,
+    var(--rim) 0 var(--r), var(--rim) 0 calc(var(--r) * -1),
+    var(--rim) calc(var(--r) * 0.7) calc(var(--r) * 0.7), var(--rim) calc(var(--r) * -0.7) calc(var(--r) * 0.7),
+    var(--rim) calc(var(--r) * 0.7) calc(var(--r) * -0.7), var(--rim) calc(var(--r) * -0.7) calc(var(--r) * -0.7);
+}
 @media (prefers-reduced-motion: reduce) { .wb-cat .zzz span { animation: none; opacity: 1; } }
